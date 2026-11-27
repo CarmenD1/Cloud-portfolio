@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Carmen Duave</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Carmen Duave: IT student building in the cloud. Cloud and IT support, AWS, Google IT Support certified.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: a sunlit-sky hero with a spinning globe of Carmen's three countries, then calm content bands on the same sky. */
+:root {
+  --sky: #fbf2f3;          /* page ground, blush */
+  --sky-deep: #d9d2f1;     /* hero lavender */
+  --cloud: #ffffff;        /* raised surfaces */
+  --ink: #1a2a4f;          /* text, navy */
+  --ink-soft: #56628a;     /* secondary text, soft navy */
+  --ember: #b8195a;        /* raspberry accent */
+  --ember-soft: #f8dbe6;   /* raspberry tint */
+  --line: #ecdde5;         /* hairlines, blush-biased */
+  --ocean: #dcd6f3;        /* globe ocean, lavender */
+  --land: #fdf1f3;         /* globe land, blush */
+  --land-edge: #a8a1cf;
+  --glow: rgba(184, 25, 90, .22);
+  --display: "Fraunces", Georgia, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sky: #0e1630; --sky-deep: #252f5c; --cloud: #16203f; --ink: #f5eef3; --ink-soft: #b8b5d8;
+    --ember: #f2609a; --ember-soft: #3c1a33; --line: #28335e; --ocean: #222c58; --land: #4a4785;
+    --land-edge: #7d78b6; --glow: rgba(242, 96, 154, .32); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sky: #0e1630; --sky-deep: #252f5c; --cloud: #16203f; --ink: #f5eef3; --ink-soft: #b8b5d8;
+  --ember: #f2609a; --ember-soft: #3c1a33; --line: #28335e; --ocean: #222c58; --land: #4a4785;
+  --land-edge: #7d78b6; --glow: rgba(242, 96, 154, .32); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--sky); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; border-radius: 6px; }
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Nav ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--sky); }
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--sky) 82%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; flex-wrap: wrap; }
+.logo { font-family: var(--mono); font-weight: 500; font-size: 15px; text-decoration: none; letter-spacing: .01em; }
+.logo b { color: var(--ember); font-weight: 500; }
+.nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+.nav-links a { text-decoration: none; color: var(--ink-soft); transition: color .2s; }
+.nav-links a:hover { color: var(--ember); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--cloud); }
+.lang button {
+  font: 500 13px/1 var(--mono); letter-spacing: .06em; color: var(--ink-soft);
+  border: 0; background: transparent; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--ember); color: #fff; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background:
+    radial-gradient(60% 70% at 80% 30%, color-mix(in srgb, var(--ember) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 100%);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero .wrap {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center;
+  padding-block: 56px 64px;
+}
+.eyebrow {
+  font: 500 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft);
+  display: flex; width: fit-content; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 0 5px var(--glow); }
+h1 {
+  font-family: var(--display); font-weight: 800; font-size: clamp(44px, 7vw, 86px);
+  line-height: 1; letter-spacing: -.025em; margin: 18px 0 20px; min-height: 2em;
+}
+h1 .typed { color: var(--ember); }
+h1 .caret { display: inline-block; width: .08em; height: .85em; margin-left: .04em; background: var(--ember); vertical-align: -.06em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hello-note { position: absolute; font: 700 26px/1 var(--hand); color: var(--ink); transform: rotate(-8deg); right: -8px; top: -34px; white-space: nowrap; pointer-events: none; }
+.hello-note::after { content: ""; display: block; width: 46px; height: 22px; margin: 2px 0 0 30px; border-left: 2px solid var(--ember); border-bottom: 2px solid var(--ember); border-radius: 0 0 0 26px; transform: rotate(-30deg); }
+.h1-wrap { position: relative; display: block; width: fit-content; max-width: 100%; margin-top: 26px; }
+.h1-wrap h1 { margin-top: 0; }
+.sig { font: 700 44px/1 var(--hand); color: var(--ember); margin: 8px 0 0; transform: rotate(-3deg); display: inline-block; }
+.lede { font-size: 19px; color: var(--ink-soft); max-width: 34em; margin: 0 0 28px; text-wrap: pretty; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer;
+  font: 700 16px/1 var(--body); padding: 15px 22px; border-radius: 999px; border: 2px solid var(--ink);
+  transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+}
+.btn-primary { background: var(--ember); border-color: var(--ember); color: #fff; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px var(--glow); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--sky); }
+.btn .arrow { transition: transform .2s; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.globe-box { position: relative; display: grid; justify-items: center; gap: 14px; min-width: 0; }
+.globe-wrap { position: relative; width: min(460px, 100%); aspect-ratio: 1; max-width: 100%; }
+.globe-wrap::before {
+  content: ""; position: absolute; inset: 6%; border-radius: 50%;
+  box-shadow: 0 30px 80px var(--glow); pointer-events: none;
+}
+#globe { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; position: relative; }
+#globe:active { cursor: grabbing; }
+.places { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.places { gap: 14px; }
+.place {
+  font: 700 13px/1.1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ember);
+  background: color-mix(in srgb, var(--cloud) 70%, transparent);
+  border: 3px double var(--ember); border-radius: 10px; padding: 9px 13px 8px; cursor: pointer;
+  display: inline-grid; gap: 4px; justify-items: center; transform: rotate(-4deg);
+  transition: transform .25s, background .25s, color .25s; opacity: .9;
+}
+.place:nth-child(2) { transform: rotate(3deg); border-radius: 50px; }
+.place:nth-child(3) { transform: rotate(-2deg); }
+.place:hover, .place[aria-pressed="true"] { transform: rotate(0) scale(1.06); background: var(--ember); color: #fff; opacity: 1; }
+.place small { font: 400 10px/1 var(--mono); letter-spacing: .16em; opacity: .85; }
+.drag-hint { font: 600 24px/1 var(--hand); color: var(--ink-soft); margin: 2px 0 0; transform: rotate(-2deg); }
+.drag-hint::before { content: "\21B6  "; color: var(--ember); }
+
+/* ---------- Facts strip ---------- */
+.facts { border-bottom: 1px solid var(--line); }
+.facts .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.fact { padding: 22px 18px; border-left: 1px solid var(--line); }
+.fact:first-child { border-left: 0; padding-left: 0; }
+.fact strong { display: block; font-family: var(--display); font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: var(--ember); }
+.fact span { font-size: 14px; color: var(--ink-soft); }
+
+/* ---------- Sections ---------- */
+section.band { padding-block: 84px 20px; }
+.sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+.sec-head .tag { font: 500 13px/1 var(--mono); color: var(--ember); letter-spacing: .06em; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 4.4vw, 48px); letter-spacing: -.03em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -.01em; margin: 0; line-height: 1.2; }
+
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+.about p { margin: 0 0 16px; max-width: 36em; }
+.about .big { font-family: var(--display); font-size: 26px; line-height: 1.3; letter-spacing: -.015em; font-weight: 500; }
+.strengths { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.strengths li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+.strengths svg { width: 28px; height: 28px; color: var(--ember); }
+.strengths b { display: block; }
+.strengths span { color: var(--ink-soft); font-size: 15px; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.card {
+  background: var(--cloud); border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+  display: grid; gap: 12px; align-content: start; position: relative; overflow: hidden;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.card::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .35s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px var(--glow); border-color: transparent; }
+.card:hover::after { transform: scaleX(1); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.status { font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.status.live { background: var(--ember); color: #fff; }
+.status.next { background: transparent; color: var(--ink-soft); border: 1px dashed var(--land-edge); }
+.num { font: 500 13px/1 var(--mono); color: var(--ink-soft); }
+.card p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font: 400 12px/1 var(--mono); padding: 6px 9px; border-radius: 6px; background: var(--sky); border: 1px solid var(--line); color: var(--ink); }
+.card a.more { font-weight: 700; text-decoration: none; color: var(--ember); }
+
+/* Skills + languages */
+.split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+.skill-group { margin-bottom: 26px; }
+.skill-group h4 { font: 500 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 12px; }
+.skill-group .chips span { font-size: 14px; padding: 9px 12px; border-radius: 999px; background: var(--cloud); }
+.langs { background: var(--cloud); border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: grid; gap: 18px; align-content: start; }
+.lang-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; }
+.lang-row b { font-family: var(--display); font-size: 20px; font-weight: 700; }
+.lang-row em { font-style: normal; font: 400 13px/1 var(--mono); color: var(--ink-soft); }
+.meter { grid-column: 1 / -1; height: 8px; background: var(--sky); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--ember), color-mix(in srgb, var(--ember) 60%, var(--sky-deep))); border-radius: 999px; width: var(--w); }
+
+/* Timeline */
+.path { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--line); margin-left: 8px; }
+.path li { position: relative; padding: 0 0 30px 28px; }
+.path li::before { content: ""; position: absolute; left: -9px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--sky); border: 3px solid var(--ember); }
+.path .when { font: 500 13px/1 var(--mono); color: var(--ember); letter-spacing: .04em; }
+.path h3 { margin: 8px 0 4px; }
+.path p { margin: 0; color: var(--ink-soft); max-width: 40em; }
+
+/* Right now */
+.now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.now-item { background: var(--cloud); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; display: grid; gap: 8px; align-content: start; }
+.now-item .label { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ember); display: flex; align-items: center; gap: 8px; }
+.now-item .label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); animation: ping 2s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 var(--glow); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.now-item b { font-family: var(--display); font-size: 20px; line-height: 1.25; font-weight: 700; }
+.now-item span { color: var(--ink-soft); font-size: 15px; }
+
+/* Experience */
+.jobs { display: grid; gap: 16px; }
+.job { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.job:first-child { border-top: 0; padding-top: 0; }
+.job .when { font: 500 13px/1.5 var(--mono); color: var(--ember); letter-spacing: .03em; }
+.job .where { display: block; font: 400 13px/1.5 var(--mono); color: var(--ink-soft); margin-top: 4px; }
+.job h3 { margin-bottom: 6px; }
+.job p { margin: 0 0 10px; color: var(--ink-soft); max-width: 42em; }
+.job .it { display: inline-flex; gap: 8px; align-items: baseline; font-size: 15px; color: var(--ink); background: var(--ember-soft); border-radius: 10px; padding: 8px 12px; }
+.job .it b { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ember); white-space: nowrap; }
+.status.done { background: var(--ember-soft); color: var(--ember); }
+
+/* Coursework */
+.degree { background: var(--cloud); border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: grid; gap: 22px; margin-top: 8px; }
+.credits { display: grid; gap: 8px; }
+.credits-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.credits-top b { font-family: var(--display); font-size: 22px; }
+.credits-top span { font: 500 13px/1 var(--mono); color: var(--ink-soft); }
+.credits .meter { height: 12px; }
+.course-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.course-groups h4 { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+.course-groups h4 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.done-dot { background: var(--ember); }
+.now-dot { background: var(--cloud); border: 2px solid var(--ember); }
+.next-dot { background: var(--cloud); border: 2px dashed var(--land-edge); }
+.course-groups ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 15px; }
+.course-groups li { padding-left: 14px; position: relative; }
+.course-groups li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--land-edge); }
+
+/* Contact */
+.contact {
+  margin-block: 84px 0; border-radius: 28px; padding: clamp(28px, 5vw, 56px);
+  background: linear-gradient(135deg, var(--ember), color-mix(in srgb, var(--ember) 55%, #5c0f34));
+  color: #fff; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center;
+}
+.contact h2 { color: #fff; }
+.contact p { margin: 12px 0 0; opacity: .92; max-width: 30em; }
+.contact-list { display: grid; gap: 12px; }
+.contact-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.contact-item div { min-width: 0; }
+.contact-item small { display: block; font: 400 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .8; margin-bottom: 6px; }
+.contact-item span, .contact-item a { font-weight: 700; overflow-wrap: anywhere; text-decoration: none; color: #fff; user-select: all; }
+.copy { font: 500 13px/1 var(--mono); background: #fff; color: #5c0f34; border: 0; border-radius: 999px; padding: 9px 13px; cursor: pointer; white-space: nowrap; }
+
+footer { padding-block: 36px 48px; color: var(--ink-soft); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer code { font-family: var(--mono); font-size: 13px; }
+
+/* Reveal: content is visible at rest; it only lifts into place. */
+.reveal.in { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
+.hero .intro > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero .intro > *:nth-child(2) { animation-delay: .06s; }
+.hero .intro > *:nth-child(3) { animation-delay: .12s; }
+.hero .intro > *:nth-child(4) { animation-delay: .18s; }
+
+@media (max-width: 880px) {
+  .hero .wrap, .about, .split, .contact { grid-template-columns: 1fr; }
+  .hero .wrap { padding-block: 36px 44px; }
+  .projects, .now, .course-groups { grid-template-columns: 1fr; }
+  .job { grid-template-columns: 1fr; gap: 8px; }
+  .facts .wrap { grid-template-columns: repeat(2, 1fr); }
+  .fact { padding: 18px 14px; }
+  .fact:nth-child(3) { border-left: 0; padding-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .nav-links { display: none; }
+  .h1-wrap { width: auto; }
+  .hello-note { font-size: 21px; top: -30px; right: 0; transform: rotate(-5deg); }
+  .hello-note::after { display: none; }
+  .lang { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">carmen<b>.</b>duave</a>
+    <div class="nav-links">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="#experience" data-i18n="nav_exp">Experience</a>
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-pt" data-lang="pt" aria-pressed="false">PT</button>
+      <button type="button" id="lang-es" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="intro">
+      <div class="eyebrow" data-i18n="eyebrow">Cloud &amp; IT Support</div>
+      <div class="h1-wrap"><span class="hello-note" aria-hidden="true" data-i18n="note_hello">3 languages, 1 me!</span><h1><span class="typed" id="typed" aria-live="polite">Hi, I'm Carmen.</span><span class="caret" aria-hidden="true"></span></h1></div>
+      <p class="lede" data-i18n="lede">I love technology, and I want to use it to change lives and help people grow their businesses and ideas. I also really love people, especially kids. Caring for others is just part of me. I'm always open to something new, and I give my best to both.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#projects"><span data-i18n="cta_projects">See my projects</span> <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="cta_contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="globe-box">
+      <div class="globe-wrap"><canvas id="globe" role="img" aria-label="A spinning globe highlighting Mozambique, South Africa and the United States"></canvas></div>
+      <div class="places" role="group" aria-label="Places">
+        <button type="button" class="place" id="place-mz" data-place="mz">Mozambique <small data-i18n="tag_home">home</small></button>
+        <button type="button" class="place" id="place-za" data-place="za">South Africa <small data-i18n="tag_visited">high school</small></button>
+        <button type="button" class="place" id="place-us" data-place="us">USA <small data-i18n="tag_work">work &amp; study</small></button>
+      </div>
+      <p class="drag-hint" data-i18n="drag">spin my world, drag me!</p>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><strong>3</strong><span data-i18n="f_lang">languages I work in</span></div>
+    <div class="fact"><strong>3</strong><span data-i18n="f_countries">countries I've called home</span></div>
+    <div class="fact"><strong>AWS</strong><span data-i18n="f_aws">where this website runs</span></div>
+    <div class="fact"><strong>2027</strong><span data-i18n="f_grad">B.S. in IT, expected March</span></div>
+  </div>
+</div>
+
+<main>
+  <section class="band" id="now" style="padding-block: 40px 0">
+    <div class="wrap">
+      <div class="now">
+        <div class="now-item reveal"><span class="label" data-i18n="now1_l">Building</span><b data-i18n="now1_b">This website, live on AWS</b><span data-i18n="now1_s">Next up: a Windows Server help desk lab.</span></div>
+        <div class="now-item reveal"><span class="label" data-i18n="now2_l">Studying</span><b data-i18n="now2_b">B.S. in Information Technology</b><span data-i18n="now2_s">This term: Windows Server Configuration and Wireless &amp; Mobile Networking. Full coursework below.</span></div>
+        <div class="now-item reveal"><span class="label" data-i18n="now3_l">Volunteering</span><b data-i18n="now3_b">United Nations Volunteers</b><span data-i18n="now3_s">Creating content for a campaign across Africa.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="tag">01</span><h2 data-i18n="about_h">A little about me</h2></div>
+      <div class="about reveal">
+        <div>
+          <p class="big" data-i18n="about_big">I grew up in Mozambique, spent a year of high school in South Africa and three years living and working in the United States. Along the way I fell in love with the technology that connects it all.</p>
+          <p data-i18n="about_p1">Before IT, I spent years taking care of people: as an au pair in New York and as a counselor for campers with special needs. That taught me patience, clear communication and staying calm when something goes wrong.</p>
+          <p data-i18n="about_p2">Today I'm studying Information Technology at Thomas Edison State University and building real projects in the cloud, one at a time.</p>
+          <p class="sig" aria-label="Carmen">Carmen</p>
+        </div>
+        <ul class="strengths">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3 3 0 0 0 6 19z"/></svg><div><b data-i18n="s1_b">Cloud first</b><span data-i18n="s1_s">I build and secure things on AWS.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><div><b data-i18n="s2_b">Support mindset</b><span data-i18n="s2_s">Patient, clear and calm under pressure.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><b data-i18n="s3_b">Multilingual</b><span data-i18n="s3_s">English, Portuguese and Spanish.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="tag">02</span><h2 data-i18n="proj_h">Projects</h2></div>
+      <div class="projects">
+        <article class="card reveal">
+          <div class="card-top"><span class="num">P1</span><span class="status live" data-i18n="st_live">Live</span></div>
+          <h3 data-i18n="p1_h">This website, on AWS</h3>
+          <p data-i18n="p1_p">Built from scratch and hosted on Amazon S3. The AWS account is secured with MFA, an admin group instead of root, and a zero-spend budget alert.</p>
+          <div class="chips"><span>Amazon S3</span><span>IAM</span><span>MFA</span><span>HTML/CSS</span><span>GitHub</span></div>
+          <a class="more" href="https://github.com/CarmenD1/cloud-portfolio" target="_blank" rel="noopener"><span data-i18n="code">View the code</span> &rarr;</a>
+        </article>
+        <article class="card reveal">
+          <div class="card-top"><span class="num">P2</span><span class="status next" data-i18n="st_next">Coming soon</span></div>
+          <h3 data-i18n="p2_h">Help desk lab</h3>
+          <p data-i18n="p2_p">A virtual company on Windows Server with Active Directory: creating user accounts, resetting passwords, managing access and joining PCs to the domain.</p>
+          <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>VirtualBox</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-top"><span class="num">P3</span><span class="status next" data-i18n="st_next">Coming soon</span></div>
+          <h3 data-i18n="p3_h">Computer health check tool</h3>
+          <p data-i18n="p3_p">A Python script that checks disk space, memory and the internet connection, then writes a simple report. Small automation that saves support teams time.</p>
+          <div class="chips"><span>Python</span><span>Automation</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-top"><span class="num">P4</span><span class="status next" data-i18n="st_next">Coming soon</span></div>
+          <h3 data-i18n="p4_h">IT guides in 3 languages</h3>
+          <p data-i18n="p4_p">Step-by-step help guides, like connecting to Wi-Fi or resetting a password, written in English, Portuguese and Spanish.</p>
+          <div class="chips"><span>Documentation</span><span>EN · PT · ES</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-top"><span class="num">Feb 2023</span><span class="status done">Hackathon</span></div>
+          <h3 data-i18n="hk_h">Housing match app</h3>
+          <p data-i18n="hk_p">At a Columbia University hackathon, my team built an app that matches people recently released from prison with rental housing, a group that often struggles to find a place to live.</p>
+          <div class="chips"><span data-i18n="hk_c1">Teamwork</span><span data-i18n="hk_c2">App design</span><span data-i18n="hk_c3">Social impact</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="card-top"><span class="num">Jun 2026</span><span class="status done" data-i18n="ev">Event</span></div>
+          <h3>AWS Summit</h3>
+          <p data-i18n="sum_p">Attended sessions on cloud computing and emerging technology at Amazon Web Services' summit, out of my own curiosity for the cloud.</p>
+          <div class="chips"><span>AWS</span><span>Cloud</span><span data-i18n="sum_c">AI</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="tag">03</span><h2 data-i18n="exp_h">Experience</h2></div>
+      <div class="jobs">
+        <div class="job reveal">
+          <div><span class="when" data-i18n="j1_w">Oct 2026 – now</span><span class="where" data-i18n="j1_where">Remote</span></div>
+          <div>
+            <h3 data-i18n="j1_h">Online Volunteer, Social Media &amp; Communications</h3>
+            <p data-i18n="j1_p">United Nations Volunteers (UNV). I produce up to three social media posts a day for a campaign that encourages people across Africa to volunteer, and I edit the photos and videos in Canva and CapCut.</p>
+            <span class="it"><b data-i18n="it_l">In IT terms</b><span data-i18n="j1_it">Remote teamwork, daily deadlines, digital tools.</span></span>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div><span class="when" data-i18n="j2_w">Summer 2024</span><span class="where">Washington State, USA</span></div>
+          <div>
+            <h3 data-i18n="j2_h">Camp Counselor, Special Needs Program</h3>
+            <p data-i18n="j2_p">Supported a new group of campers every week, from children to adults aged 80, including non-verbal campers and people with autism, ADHD and physical and intellectual disabilities.</p>
+            <span class="it"><b data-i18n="it_l">In IT terms</b><span data-i18n="j2_it">Patience, adapting to every person, staying calm under pressure.</span></span>
+          </div>
+        </div>
+        <div class="job reveal">
+          <div><span class="when">2022 – 2024</span><span class="where">New York, USA</span></div>
+          <div>
+            <h3>Au Pair</h3>
+            <p data-i18n="j3_p">Two years caring for children aged 2 to 11 in two host families: planning activities, managing busy schedules, helping with homework and teaching a child Portuguese.</p>
+            <span class="it"><b data-i18n="it_l">In IT terms</b><span data-i18n="j3_it">Reliability, organization, explaining things simply.</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="tag">04</span><h2 data-i18n="skills_h">Skills &amp; languages</h2></div>
+      <div class="split">
+        <div class="reveal">
+          <div class="skill-group"><h4 data-i18n="g_cloud">Cloud</h4><div class="chips"><span>AWS</span><span>Amazon S3</span><span>IAM &amp; MFA</span><span data-i18n="k_budget">Cost alerts</span></div></div>
+          <div class="skill-group"><h4 data-i18n="g_support">IT support</h4><div class="chips"><span data-i18n="k_trouble">Troubleshooting</span><span>Windows</span><span>Linux</span><span data-i18n="k_net">Networking basics</span><span data-i18n="k_sec">IT security basics</span></div></div>
+          <div class="skill-group"><h4 data-i18n="g_code">Code &amp; tools</h4><div class="chips"><span>Python</span><span>SQL</span><span>HTML/CSS</span><span>Git &amp; GitHub</span><span>Microsoft Office</span></div></div>
+        </div>
+        <div class="langs reveal">
+          <div class="lang-row"><b>English</b><em data-i18n="lv_fluent">fluent</em><div class="meter"><i style="--w: 92%"></i></div></div>
+          <div class="lang-row"><b>Português</b><em data-i18n="lv_native">native</em><div class="meter"><i style="--w: 100%"></i></div></div>
+          <div class="lang-row"><b>Español</b><em data-i18n="lv_fluent">fluent</em><div class="meter"><i style="--w: 88%"></i></div></div>
+          <div class="lang-row"><b>Français</b><em data-i18n="lv_basic">basic</em><div class="meter"><i style="--w: 35%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="path">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="tag">05</span><h2 data-i18n="path_h">Education &amp; certifications</h2></div>
+      <ol class="path reveal">
+        <li><span class="when" data-i18n="w_tesu">2025 – March 2027</span><h3 data-i18n="tesu_h">B.S. in Information Technology</h3><p data-i18n="tesu_p">Thomas Edison State University. Full coursework below.</p></li>
+        <li><span class="when">2024 – 2025</span><h3 data-i18n="vis_h">Undergraduate coursework, Vistula University</h3><p data-i18n="vis_p">Poland. Credits transferred to Thomas Edison State University.</p></li>
+        <li><span class="when" data-i18n="w_google">October 2026</span><h3>Google IT Support Professional Certificate</h3><p data-i18n="google_p">Troubleshooting, networking, operating systems, system administration and IT security.</p></li>
+        <li><span class="when" data-i18n="w_gcda">In progress</span><h3>Google Cloud Data Analytics Professional Certificate</h3><p data-i18n="gcda_p">Working with, analyzing and visualizing data on Google Cloud.</p></li>
+      </ol>
+      <div class="degree reveal" id="coursework">
+        <div class="credits-top"><b data-i18n="cw_h">B.S. in Information Technology coursework</b></div>
+        <div class="course-groups">
+          <div>
+            <h4><i class="done-dot"></i><span data-i18n="cw_done">Completed</span></h4>
+            <ul>
+              <li data-i18n="c_fit">Foundations of Information Technology</li>
+              <li data-i18n="c_hw">Computer Hardware &amp; Operating Systems</li>
+              <li data-i18n="c_netw">Networking</li>
+              <li data-i18n="c_cloudinf">Cloud Computing &amp; IT Infrastructure</li>
+              <li data-i18n="c_prog">Computer Programming I</li>
+              <li data-i18n="c_py">Python Programming</li>
+              <li data-i18n="c_oop">Object-Oriented Programming</li>
+              <li data-i18n="c_dbf">Database Fundamentals</li>
+              <li data-i18n="c_dbm">Database Management</li>
+              <li data-i18n="c_inet">Introduction to the Internet</li>
+              <li data-i18n="c_elec">Digital Electronics</li>
+              <li data-i18n="c_stat">Principles of Statistics</li>
+              <li data-i18n="c_lin">Linear Algebra I</li>
+              <li data-i18n="c_calc">Calculus I</li>
+              <li data-i18n="c_mis">Management Information Systems</li>
+              <li data-i18n="c_pm">Project Management</li>
+              <li data-i18n="c_phys">Physics I with Lab</li>
+            </ul>
+          </div>
+          <div>
+            <h4><i class="now-dot"></i><span data-i18n="cw_now">This term</span></h4>
+            <ul>
+              <li data-i18n="c_win">Windows Server Configuration</li>
+              <li data-i18n="c_wifi">Wireless &amp; Mobile Networking</li>
+            </ul>
+          </div>
+          <div>
+            <h4><i class="next-dot"></i><span data-i18n="cw_next">Coming up</span></h4>
+            <ul>
+              <li data-i18n="c_nt">Network Technology</li>
+              <li>Linux</li>
+              <li data-i18n="c_cyb">Introduction to Cybersecurity</li>
+              <li data-i18n="c_os">Fundamentals of Modern Operating Systems</li>
+              <li data-i18n="c_cc">Cloud Computing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="contact reveal" id="contact">
+      <div>
+        <h2 data-i18n="contact_h">Let's work together</h2>
+        <p data-i18n="contact_p">I'm looking for IT support and cloud support roles and internships. Reach out in English, Portuguese or Spanish.</p>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item"><div><small>Email</small><span id="email">cduave.dev@gmail.com</span></div><button type="button" class="copy" id="copy-email" data-i18n="copy">Copy</button></div>
+        <div class="contact-item"><div><small>GitHub</small><a href="https://github.com/CarmenD1" target="_blank" rel="noopener">github.com/CarmenD1</a></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Carmen Duave</span>
+    <span data-i18n="footer">Hosted on Amazon S3. Built by me, one commit at a time.</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+/* ---------- Translations ---------- */
+const T = {
+  en: {},
+  pt: {
+    now2_b: "Bacharelato em Tecnologia da Informação", now2_s: "Este período: Windows Server e Redes Sem Fios e Móveis. Todas as cadeiras abaixo.",
+    tesu_p: "Thomas Edison State University. Todas as cadeiras abaixo.",
+    cw_h: "Cadeiras do bacharelato em Tecnologia da Informação", cw_done: "Concluídas", cw_now: "Este período", cw_next: "A seguir",
+    c_fit: "Fundamentos de Tecnologia da Informação", c_hw: "Hardware e Sistemas Operativos", c_netw: "Redes", c_cloudinf: "Cloud Computing e Infraestrutura de TI",
+    c_prog: "Programação de Computadores I", c_py: "Programação em Python", c_oop: "Programação Orientada a Objetos", c_dbf: "Fundamentos de Bases de Dados",
+    c_dbm: "Gestão de Bases de Dados", c_inet: "Introdução à Internet", c_elec: "Eletrónica Digital", c_stat: "Princípios de Estatística", c_lin: "Álgebra Linear I",
+    c_calc: "Cálculo I", c_phys: "Física I com Laboratório", c_win: "Configuração de Windows Server", c_wifi: "Redes Sem Fios e Móveis", c_nt: "Tecnologia de Redes",
+    c_cyb: "Introdução à Cibersegurança", c_os: "Fundamentos de Sistemas Operativos Modernos", c_cc: "Cloud Computing", c_mis: "Sistemas de Informação de Gestão", c_pm: "Gestão de Projetos",
+    w_gcda: "Em curso", gcda_p: "Trabalhar, analisar e visualizar dados no Google Cloud.",
+    nav_exp: "Experiência",
+    now1_l: "A construir", now1_b: "Este site, online na AWS", now1_s: "A seguir: um laboratório de help desk com Windows Server.",
+    now2_l: "A estudar",
+    now3_l: "Voluntariado", now3_b: "Voluntários das Nações Unidas", now3_s: "Crio conteúdo para uma campanha em toda a África.",
+    hk_h: "App de habitação", hk_p: "Num hackathon da Columbia University, a minha equipa criou uma app que liga pessoas recém-saídas da prisão a casas para arrendar, um grupo que tem muita dificuldade em encontrar onde viver.",
+    hk_c1: "Trabalho em equipa", hk_c2: "Design de apps", hk_c3: "Impacto social",
+    ev: "Evento", sum_p: "Assisti a sessões sobre cloud computing e novas tecnologias no summit da Amazon Web Services, por curiosidade própria pela cloud.", sum_c: "IA",
+    exp_h: "Experiência", it_l: "Em TI",
+    j1_w: "out 2026 – hoje", j1_where: "Remoto", j1_h: "Voluntária Online, Redes Sociais e Comunicação",
+    j1_p: "Voluntários das Nações Unidas (UNV). Produzo até três publicações por dia para uma campanha que incentiva pessoas em toda a África a fazer voluntariado, e edito as fotos e vídeos no Canva e no CapCut.",
+    j1_it: "Trabalho remoto em equipa, prazos diários, ferramentas digitais.",
+    j2_w: "Verão 2024", j2_h: "Monitora de Campo, Programa de Necessidades Especiais",
+    j2_p: "Apoiei um novo grupo de campistas todas as semanas, de crianças a adultos de 80 anos, incluindo campistas não verbais e pessoas com autismo, PHDA e deficiências físicas e intelectuais.",
+    j2_it: "Paciência, adaptar-me a cada pessoa, calma sob pressão.",
+    j3_p: "Dois anos a cuidar de crianças dos 2 aos 11 anos em duas famílias: planear atividades, gerir agendas cheias, ajudar nos trabalhos de casa e ensinar português a uma criança.",
+    j3_it: "Fiabilidade, organização, explicar as coisas de forma simples.",
+    vis_h: "Estudos de licenciatura, Vistula University", vis_p: "Polónia. Créditos transferidos para a Thomas Edison State University.",
+    nav_about: "Sobre", nav_projects: "Projetos", nav_skills: "Competências", nav_contact: "Contacto",
+    eyebrow: "Cloud & Suporte de TI",
+    lede: "Sou apaixonada por tecnologia e quero usá-la para mudar vidas e ajudar as pessoas a fazer crescer os seus negócios e ideias. Também gosto muito de pessoas, especialmente de crianças. Cuidar dos outros faz parte de mim. Estou sempre aberta a coisas novas e dou o meu melhor às duas.",
+    cta_projects: "Ver os meus projetos", cta_contact: "Fale comigo",
+    tag_home: "casa", tag_visited: "secundária", tag_work: "trabalho e estudo", drag: "gira o meu mundo, arrasta-me!", note_hello: "3 línguas, 1 eu!",
+    f_lang: "idiomas em que trabalho", f_countries: "países onde já vivi", f_aws: "onde este site está alojado", f_grad: "Bacharelato em TI, previsto em março",
+    about_h: "Um pouco sobre mim",
+    about_big: "Cresci em Moçambique, fiz um ano do ensino secundário na África do Sul e vivi e trabalhei três anos nos Estados Unidos. Pelo caminho, apaixonei-me pela tecnologia que liga tudo isto.",
+    about_p1: "Antes da TI, passei anos a cuidar de pessoas: como au pair em Nova Iorque e como monitora de campistas com necessidades especiais. Isso ensinou-me paciência, comunicação clara e calma quando algo corre mal.",
+    about_p2: "Hoje estudo Tecnologia da Informação na Thomas Edison State University e construo projetos reais na cloud, um de cada vez.",
+    s1_b: "Cloud primeiro", s1_s: "Construo e protejo sistemas na AWS.",
+    s2_b: "Espírito de suporte", s2_s: "Paciente, clara e calma sob pressão.",
+    s3_b: "Multilíngue", s3_s: "Inglês, português e espanhol.",
+    proj_h: "Projetos", st_live: "Online", st_next: "Em breve", code: "Ver o código",
+    p1_h: "Este site, na AWS", p1_p: "Feito do zero e alojado no Amazon S3. A conta AWS está protegida com MFA, um grupo de administradores em vez do root e um alerta de orçamento zero.",
+    p2_h: "Laboratório de help desk", p2_p: "Uma empresa virtual com Windows Server e Active Directory: criar contas, repor palavras-passe, gerir acessos e ligar PCs ao domínio.",
+    p3_h: "Ferramenta de diagnóstico", p3_p: "Um script em Python que verifica o disco, a memória e a ligação à internet e escreve um relatório simples. Pequena automação que poupa tempo às equipas de suporte.",
+    p4_h: "Guias de TI em 3 idiomas", p4_p: "Guias passo a passo, como ligar ao Wi-Fi ou repor a palavra-passe, escritos em inglês, português e espanhol.",
+    skills_h: "Competências e idiomas", g_cloud: "Cloud", g_support: "Suporte de TI", g_code: "Código e ferramentas",
+    k_budget: "Alertas de custos", k_trouble: "Resolução de problemas", k_net: "Noções de redes", k_sec: "Noções de segurança",
+    lv_fluent: "fluente", lv_native: "nativa", lv_basic: "básico",
+    path_h: "Formação e certificações", w_tesu: "2025 – março 2027", tesu_h: "Bacharelato em Tecnologia da Informação",
+    w_google: "outubro 2026", google_p: "Resolução de problemas, redes, sistemas operativos, administração de sistemas e segurança.",
+    w_next: "A seguir", next_h: "Certificação AWS", next_p: "A preparar a minha primeira certificação AWS enquanto faço crescer os meus projetos na cloud.",
+    contact_h: "Vamos trabalhar juntos", contact_p: "Procuro vagas e estágios em suporte de TI e suporte cloud. Fale comigo em inglês, português ou espanhol.",
+    copy: "Copiar", copied: "Copiado", footer: "Alojado no Amazon S3. Feito por mim, um commit de cada vez."
+  },
+  es: {
+    now2_b: "Licenciatura en Tecnologías de la Información", now2_s: "Este período: Windows Server y Redes Inalámbricas y Móviles. Todos los cursos abajo.",
+    tesu_p: "Thomas Edison State University. Todos los cursos abajo.",
+    cw_h: "Cursos de la licenciatura en Tecnologías de la Información", cw_done: "Completados", cw_now: "Este período", cw_next: "Próximos",
+    c_fit: "Fundamentos de Tecnologías de la Información", c_hw: "Hardware y Sistemas Operativos", c_netw: "Redes", c_cloudinf: "Computación en la Nube e Infraestructura de TI",
+    c_prog: "Programación I", c_py: "Programación en Python", c_oop: "Programación Orientada a Objetos", c_dbf: "Fundamentos de Bases de Datos",
+    c_dbm: "Gestión de Bases de Datos", c_inet: "Introducción a Internet", c_elec: "Electrónica Digital", c_stat: "Principios de Estadística", c_lin: "Álgebra Lineal I",
+    c_calc: "Cálculo I", c_phys: "Física I con Laboratorio", c_win: "Configuración de Windows Server", c_wifi: "Redes Inalámbricas y Móviles", c_nt: "Tecnología de Redes",
+    c_cyb: "Introducción a la Ciberseguridad", c_os: "Fundamentos de Sistemas Operativos Modernos", c_cc: "Computación en la Nube", c_mis: "Sistemas de Información Gerencial", c_pm: "Gestión de Proyectos",
+    w_gcda: "En curso", gcda_p: "Trabajar, analizar y visualizar datos en Google Cloud.",
+    nav_exp: "Experiencia",
+    now1_l: "Construyendo", now1_b: "Este sitio, en línea en AWS", now1_s: "Lo próximo: un laboratorio de help desk con Windows Server.",
+    now2_l: "Estudiando",
+    now3_l: "Voluntariado", now3_b: "Voluntarios de las Naciones Unidas", now3_s: "Creo contenido para una campaña en toda África.",
+    hk_h: "App de vivienda", hk_p: "En un hackathon de Columbia University, mi equipo creó una app que conecta a personas recién salidas de prisión con viviendas en alquiler, un grupo al que le cuesta mucho encontrar dónde vivir.",
+    hk_c1: "Trabajo en equipo", hk_c2: "Diseño de apps", hk_c3: "Impacto social",
+    ev: "Evento", sum_p: "Asistí a sesiones sobre computación en la nube y nuevas tecnologías en el summit de Amazon Web Services, por mi propia curiosidad por la nube.", sum_c: "IA",
+    exp_h: "Experiencia", it_l: "En TI",
+    j1_w: "oct 2026 – hoy", j1_where: "Remoto", j1_h: "Voluntaria en Línea, Redes Sociales y Comunicación",
+    j1_p: "Voluntarios de las Naciones Unidas (UNV). Produzco hasta tres publicaciones al día para una campaña que anima a personas de toda África a hacer voluntariado, y edito las fotos y videos en Canva y CapCut.",
+    j1_it: "Trabajo remoto en equipo, plazos diarios, herramientas digitales.",
+    j2_w: "Verano 2024", j2_h: "Monitora de Campamento, Programa de Necesidades Especiales",
+    j2_p: "Apoyé a un nuevo grupo de campistas cada semana, desde niños hasta adultos de 80 años, incluidos campistas no verbales y personas con autismo, TDAH y discapacidades físicas e intelectuales.",
+    j2_it: "Paciencia, adaptarme a cada persona, calma bajo presión.",
+    j3_p: "Dos años cuidando a niños de 2 a 11 años en dos familias: planificando actividades, organizando agendas, ayudando con las tareas y enseñando portugués a un niño.",
+    j3_it: "Confiabilidad, organización, explicar las cosas de forma sencilla.",
+    vis_h: "Estudios universitarios, Vistula University", vis_p: "Polonia. Créditos transferidos a Thomas Edison State University.",
+    nav_about: "Sobre mí", nav_projects: "Proyectos", nav_skills: "Habilidades", nav_contact: "Contacto",
+    eyebrow: "Cloud y Soporte de TI",
+    lede: "Me encanta la tecnología y quiero usarla para cambiar vidas y ayudar a las personas a hacer crecer sus negocios e ideas. También quiero mucho a las personas, sobre todo a los niños. Cuidar de los demás es parte de mí. Siempre estoy abierta a algo nuevo y doy lo mejor de mí a las dos.",
+    cta_projects: "Ver mis proyectos", cta_contact: "Contáctame",
+    tag_home: "hogar", tag_visited: "secundaria", tag_work: "trabajo y estudio", drag: "¡gira mi mundo, arrástrame!", note_hello: "¡3 idiomas, 1 yo!",
+    f_lang: "idiomas en los que trabajo", f_countries: "países donde he vivido", f_aws: "donde vive este sitio", f_grad: "Licenciatura en TI, prevista en marzo",
+    about_h: "Un poco sobre mí",
+    about_big: "Crecí en Mozambique, hice un año de secundaria en Sudáfrica y viví y trabajé tres años en Estados Unidos. En el camino me enamoré de la tecnología que lo conecta todo.",
+    about_p1: "Antes de la TI, pasé años cuidando a personas: como au pair en Nueva York y como monitora de campistas con necesidades especiales. Eso me enseñó paciencia, comunicación clara y calma cuando algo sale mal.",
+    about_p2: "Hoy estudio Tecnologías de la Información en Thomas Edison State University y construyo proyectos reales en la nube, uno a la vez.",
+    s1_b: "La nube primero", s1_s: "Construyo y protejo sistemas en AWS.",
+    s2_b: "Mentalidad de soporte", s2_s: "Paciente, clara y tranquila bajo presión.",
+    s3_b: "Multilingüe", s3_s: "Inglés, portugués y español.",
+    proj_h: "Proyectos", st_live: "En línea", st_next: "Próximamente", code: "Ver el código",
+    p1_h: "Este sitio, en AWS", p1_p: "Hecho desde cero y alojado en Amazon S3. La cuenta de AWS está protegida con MFA, un grupo de administradores en lugar de root y una alerta de presupuesto cero.",
+    p2_h: "Laboratorio de help desk", p2_p: "Una empresa virtual con Windows Server y Active Directory: crear cuentas, restablecer contraseñas, gestionar accesos y unir PCs al dominio.",
+    p3_h: "Herramienta de diagnóstico", p3_p: "Un script de Python que revisa el disco, la memoria y la conexión a internet y escribe un informe sencillo. Pequeña automatización que ahorra tiempo a los equipos de soporte.",
+    p4_h: "Guías de TI en 3 idiomas", p4_p: "Guías paso a paso, como conectarse al Wi-Fi o restablecer una contraseña, escritas en inglés, portugués y español.",
+    skills_h: "Habilidades e idiomas", g_cloud: "Nube", g_support: "Soporte de TI", g_code: "Código y herramientas",
+    k_budget: "Alertas de costos", k_trouble: "Resolución de problemas", k_net: "Redes básicas", k_sec: "Seguridad básica",
+    lv_fluent: "fluido", lv_native: "nativo", lv_basic: "básico",
+    path_h: "Educación y certificaciones", w_tesu: "2025 – marzo 2027", tesu_h: "Licenciatura en Tecnologías de la Información",
+    w_google: "octubre 2026", google_p: "Resolución de problemas, redes, sistemas operativos, administración de sistemas y seguridad.",
+    w_next: "Lo próximo", next_h: "Certificación de AWS", next_p: "Preparando mi primera certificación de AWS mientras hago crecer mis proyectos en la nube.",
+    contact_h: "Trabajemos juntos", contact_p: "Busco puestos y prácticas en soporte de TI y soporte cloud. Escríbeme en inglés, portugués o español.",
+    copy: "Copiar", copied: "Copiado", footer: "Alojado en Amazon S3. Hecho por mí, un commit a la vez."
+  }
+};
+// Save the English text that is already on the page.
+document.querySelectorAll("[data-i18n]").forEach(el => { T.en[el.dataset.i18n] = el.textContent; });
+T.en.copied = "Copied";
+
+const greetings = { en: "Hi, I'm Carmen.", pt: "Olá, sou a Carmen.", es: "Hola, soy Carmen." };
+let lang = "en";
+
+function setLang(next) {
+  lang = next;
+  document.documentElement.lang = next;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = T[next][el.dataset.i18n];
+    if (v) el.textContent = v;
+  });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === next)));
+  try { localStorage.setItem("cd-lang", next); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+try { const saved = localStorage.getItem("cd-lang"); if (saved && T[saved]) setLang(saved); } catch (e) {}
+
+/* ---------- Typed greeting: cycles through her 3 languages ---------- */
+const typed = document.getElementById("typed");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce) {
+  const order = ["en", "pt", "es"];
+  let i = 0;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  (async function loop() {
+    await sleep(2600);
+    while (true) {
+      const word = typed.textContent;
+      for (let n = word.length; n >= 0; n--) { typed.textContent = word.slice(0, n); await sleep(28); }
+      i = (i + 1) % order.length;
+      const target = greetings[order[i]];
+      for (let n = 1; n <= target.length; n++) { typed.textContent = target.slice(0, n); await sleep(70); }
+      await sleep(2600);
+    }
+  })();
+}
+
+/* ---------- Copy email ---------- */
+document.getElementById("copy-email").addEventListener("click", async (e) => {
+  const btn = e.currentTarget, text = document.getElementById("email").textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch (err) { const r = document.createRange(); r.selectNodeContents(document.getElementById("email")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  btn.textContent = T[lang].copied || "Copied";
+  setTimeout(() => { btn.textContent = T[lang].copy || "Copy"; }, 1600);
+});
+
+/* ---------- Reveal on scroll (content is visible even without this) ---------- */
+if (!reduce && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+
+/* ---------- Globe ---------- */
+(function globe() {
+  const canvas = document.getElementById("globe");
+  const ctx = canvas.getContext("2d");
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const PLACES = {
+    mz: { id: "508", city: [32.59, -25.97], name: "Mozambique", side: "right" },
+    za: { id: "710", city: [28.05, -26.2], name: "South Africa", side: "left" },
+    us: { id: "840", city: [-74.0, 40.71], name: "USA", side: "right" }
+  };
+  const ROUTES = [["mz", "za"], ["mz", "us"]];
+  let size = 0, dpr = 1, land = null, borders = null, highlight = [];
+  const projection = d3.geoOrthographic().clipAngle(90);
+  const path = d3.geoPath(projection, ctx);
+  let rotation = [-20, -8, 0], spinning = !reduce, dragging = false, tween = null, t0 = performance.now();
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    size = r.width;
+    canvas.width = size * dpr; canvas.height = size * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    projection.translate([size / 2, size / 2]).scale(size / 2 - 6);
+    draw(performance.now());
+  }
+
+  function isVisible(coord) {
+    const r = projection.rotate();
+    return d3.geoDistance(coord, [-r[0], -r[1]]) < Math.PI / 2 - 0.05;
+  }
+
+  function draw(now) {
+    if (!size) return;
+    projection.rotate(rotation);
+    ctx.clearRect(0, 0, size, size);
+    const ember = css("--ember"), ocean = css("--ocean"), landC = css("--land"), edge = css("--land-edge"), ink = css("--ink"), cloud = css("--cloud");
+    // ocean
+    const g = ctx.createRadialGradient(size * 0.38, size * 0.32, size * 0.05, size / 2, size / 2, size / 2);
+    g.addColorStop(0, cloud); g.addColorStop(0.55, ocean); g.addColorStop(1, ocean);
+    ctx.beginPath(); path({ type: "Sphere" }); ctx.fillStyle = g; ctx.fill();
+    // graticule
+    ctx.beginPath(); path(d3.geoGraticule10()); ctx.strokeStyle = edge; ctx.globalAlpha = 0.25; ctx.lineWidth = 0.6; ctx.stroke(); ctx.globalAlpha = 1;
+    if (land) {
+      ctx.beginPath(); path(land); ctx.fillStyle = landC; ctx.fill();
+      ctx.beginPath(); path(borders); ctx.strokeStyle = edge; ctx.lineWidth = 0.5; ctx.stroke();
+      highlight.forEach(f => { ctx.beginPath(); path(f); ctx.fillStyle = ember; ctx.fill(); });
+    }
+    // routes, drawn as a moving dash
+    const dash = ((now - t0) / 40) % 24;
+    ROUTES.forEach(([a, b]) => {
+      ctx.beginPath(); path({ type: "LineString", coordinates: [PLACES[a].city, PLACES[b].city] });
+      ctx.setLineDash([6, 6]); ctx.lineDashOffset = -dash; ctx.strokeStyle = ink; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
+    });
+    // pins + labels
+    const pulse = (Math.sin((now - t0) / 380) + 1) / 2;
+    ctx.font = "600 13px " + css("--body");
+    Object.values(PLACES).forEach(p => {
+      if (!isVisible(p.city)) return;
+      const [x, y] = projection(p.city);
+      ctx.beginPath(); ctx.arc(x, y, 6 + pulse * 8, 0, Math.PI * 2); ctx.fillStyle = ember; ctx.globalAlpha = 0.22 * (1 - pulse) + 0.08; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fillStyle = cloud; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = ember; ctx.stroke();
+      const w = ctx.measureText(p.name).width + 14;
+      const lx = Math.min(Math.max(p.side === "left" ? x - w - 10 : x + 10, 4), size - w - 4), ly = p.side === "left" ? y + 8 : y - 30;
+      ctx.fillStyle = cloud; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(lx, ly, w, 22, 11) : ctx.rect(lx, ly, w, 22); ctx.fill();
+      ctx.fillStyle = ink; ctx.fillText(p.name, lx + 7, ly + 15);
+    });
+    // rim
+    ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = edge; ctx.lineWidth = 1; ctx.stroke();
+  }
+
+  function frame(now) {
+    if (tween) {
+      const k = Math.min(1, (now - tween.start) / 1200);
+      rotation = tween.interp(d3.easeCubicInOut(k));
+      if (k === 1) tween = null;
+    } else if (spinning && !dragging) {
+      rotation = [rotation[0] + 0.12, rotation[1], 0];
+    }
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+
+  function flyTo(key) {
+    const c = PLACES[key].city;
+    spinning = false;
+    tween = { start: performance.now(), interp: d3.interpolate(rotation, [-c[0], -c[1] * 0.6, 0]) };
+    document.querySelectorAll(".place").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.place === key)));
+    setTimeout(() => { if (!reduce) spinning = true; }, 6000);
+  }
+  document.querySelectorAll(".place").forEach(b => b.addEventListener("click", () => flyTo(b.dataset.place)));
+
+  // drag to rotate
+  let start = null;
+  canvas.addEventListener("pointerdown", e => { dragging = true; tween = null; start = { x: e.clientX, y: e.clientY, r: rotation.slice() }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging || !start) return;
+    const k = 180 / (size || 400);
+    rotation = [start.r[0] + (e.clientX - start.x) * k, Math.max(-60, Math.min(60, start.r[1] - (e.clientY - start.y) * k)), 0];
+  });
+  const end = () => { dragging = false; start = null; };
+  canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+
+  window.addEventListener("resize", resize);
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => draw(performance.now()));
+  resize();
+  requestAnimationFrame(frame);
+
+  fetch("world.json").then(r => r.json()).then(world => {
+    const countries = topojson.feature(world, world.objects.countries).features;
+    land = topojson.feature(world, world.objects.land);
+    borders = topojson.mesh(world, world.objects.countries, (a, b) => a !== b);
+    const ids = Object.values(PLACES).map(p => p.id);
+    highlight = countries.filter(f => ids.includes(String(f.id)));
+  }).catch(() => { /* the globe still shows the ocean, routes and pins */ });
+})();
+</script>
+</body>
+</html>
